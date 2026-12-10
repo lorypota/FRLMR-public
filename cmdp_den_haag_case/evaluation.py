@@ -186,6 +186,7 @@ def evaluate_demand_scale(
     seeds,
     constrained_cats_arg,
     failure_cost_coef,
+    satisfaction_tol,
 ):
     bf_token = f"bf{fmt_token(failure_cost_coef)}"
     cat_dirname = "cat5"
@@ -370,7 +371,6 @@ def evaluate_demand_scale(
                 np.mean(daily_global_costs) + n_bikes / 100 + failure_rate_global / 10
             )
 
-            satisfaction_tol = 0.05
             n_constraints = 0
             n_satisfied = 0
             for cat in failure_thresholds:
@@ -480,6 +480,12 @@ def main():
         default=DEMAND_SCALES,
         help="Demand scales used during Den Haag CMDP training",
     )
+    parser.add_argument(
+        "--satisfaction-tol",
+        type=float,
+        default=0.05,
+        help="Tolerance above the bound within which a constraint counts as satisfied",
+    )
     args = parser.parse_args()
 
     seeds = list(range(args.seeds[0], args.seeds[1]))
@@ -493,6 +499,7 @@ def main():
                 seeds,
                 args.constrained_cats,
                 args.failure_cost_coef,
+                args.satisfaction_tol,
             )
         )
 
