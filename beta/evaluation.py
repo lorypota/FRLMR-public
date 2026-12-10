@@ -78,6 +78,7 @@ def main():
     costs_bikes = [[] for _ in range(len(BETAS))]
     initial_bikes = [[] for _ in range(len(BETAS))]
     failure_rates_per_cat = [[] for _ in range(len(BETAS))]
+    failure_rate_pct_per_cat_period = [[] for _ in range(len(BETAS))]
 
     for beta in BETAS:
         index = int(beta * 10)
@@ -124,13 +125,15 @@ def main():
             daily_cat_failures = {cat: [] for cat in active_cats}
             daily_global_failures = []
             daily_global_costs = []
+            # Failures per station summed over evaluation days, by category and period
+            period_cat_failures = np.zeros((len(active_cats), 2))
 
             for day in range(NUM_EVAL_DAYS):
                 cat_fails = {cat: 0 for cat in active_cats}
                 global_fails = 0
                 costs = 0
 
-                for _time_period in (0, 1):
+                for time_period in (0, 1):
                     actions = np.zeros(num_stations, dtype=np.int64)
                     if day > 0:
                         for i in range(num_stations):
@@ -138,6 +141,12 @@ def main():
                             actions[i] = agents[cat].decide_action(state[i])
 
                     next_state, _reward, failures, _reb_costs = eval_env.step(actions)
+                    if day > 0:
+                        for idx in range(len(active_cats)):
+                            period_cat_failures[idx, time_period] += (
+                                np.sum(failures[boundaries[idx] : boundaries[idx + 1]])
+                                / node_list[idx]
+                            )
 
                     # Accumulate failures per category using boundaries
                     for idx, cat in enumerate(active_cats):
@@ -215,6 +224,11 @@ def main():
             failure_rates_per_cat[index].append(
                 [cat_failure_rates[cat] for cat in active_cats]
             )
+            # Same definition as the CMDP bound: failures / (12 * lambda_d), in %
+            departures = 12 * np.asarray(demand_params)[:, :, 1]
+            failure_rate_pct_per_cat_period[index].append(
+                period_cat_failures / (NUM_EVAL_DAYS - 1) / departures * 100
+            )
 
             print(f"Gini={gini:.3f}, Cost={total_cost:.2f}")
 
@@ -241,6 +255,14 @@ def main():
     np.save(
         os.path.join(results_dir, f"initial_bikes_{num_seeds}seeds.npy"),
         initial_bikes,
+    )
+    # Shape: (num_betas, num_seeds, num_cats, 2 periods)
+    np.save(
+        os.path.join(
+            results_dir,
+            f"failure_rate_pct_per_cat_period_{num_seeds}seeds.npy",
+        ),
+        failure_rate_pct_per_cat_period,
     )
     # Shape: (num_betas, num_seeds, num_cats)
     np.save(
