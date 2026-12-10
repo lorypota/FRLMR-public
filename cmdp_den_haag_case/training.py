@@ -59,7 +59,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--num-repeats",
-        default=100,
+        default=400,
         type=int,
         help="Number of training repeats",
     )

@@ -2,14 +2,14 @@
   "args": {
     "r_max": 0.005,
     "seed": 108,
-    "output_dir": "L:\\UserData\\rotal\\master_thesis\\cmdp_den_haag_case",
+    "output_dir": "cmdp_den_haag_case",
     "demand_scale": 0.01,
     "constrained_cats": null,
     "eta": 0.1,
     "n_dual": 100,
-    "num_repeats": 100,
-    "run_group": "20260529_095930_scale0.01_bf0.0",
-    "cpu_cores": "0-1",
+    "num_repeats": 400,
+    "run_group": null,
+    "cpu_cores": "0-7",
     "failure_cost_coef": 0.0
   },
   "tokens": {
@@ -48,11 +48,11 @@
       20
     ],
     "demand_year_group": "pooled_2018_2023",
-    "demand_rates_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\odin_demand_estimation\\output\\category_period_demand_rates.csv",
-    "station_assignments_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\service_zone_calculation\\output\\service_zone_assignments_z20_cat5.csv",
+    "demand_rates_path": "research_support/odin_demand_estimation/output/category_period_demand_rates.csv",
+    "station_assignments_path": "research_support/service_zone_calculation/output/service_zone_assignments_z20_cat5.csv",
     "model_unit": "service_zone",
     "demand_allocation": "category_period_capacity_proportional_service_zones",
-    "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+    "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
     "initial_bikes_timestamp": "2026-03-20 23:01:00",
     "zone_records": [
       {
@@ -62,7 +62,7 @@
         "capacity": 38,
         "initial_bikes": 7,
         "raw_initial_bikes": 7,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -72,7 +72,7 @@
         "capacity": 115,
         "initial_bikes": 15,
         "raw_initial_bikes": 15,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -82,7 +82,7 @@
         "capacity": 12,
         "initial_bikes": 1,
         "raw_initial_bikes": 1,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -92,7 +92,7 @@
         "capacity": 75,
         "initial_bikes": 20,
         "raw_initial_bikes": 20,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -102,7 +102,7 @@
         "capacity": 65,
         "initial_bikes": 12,
         "raw_initial_bikes": 12,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -112,7 +112,7 @@
         "capacity": 41,
         "initial_bikes": 32,
         "raw_initial_bikes": 32,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -122,7 +122,7 @@
         "capacity": 193,
         "initial_bikes": 72,
         "raw_initial_bikes": 72,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -132,7 +132,7 @@
         "capacity": 223,
         "initial_bikes": 66,
         "raw_initial_bikes": 66,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -142,7 +142,7 @@
         "capacity": 126,
         "initial_bikes": 31,
         "raw_initial_bikes": 31,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -152,7 +152,7 @@
         "capacity": 180,
         "initial_bikes": 41,
         "raw_initial_bikes": 41,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -162,7 +162,7 @@
         "capacity": 28,
         "initial_bikes": 10,
         "raw_initial_bikes": 10,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -172,7 +172,7 @@
         "capacity": 81,
         "initial_bikes": 11,
         "raw_initial_bikes": 11,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -182,7 +182,7 @@
         "capacity": 83,
         "initial_bikes": 15,
         "raw_initial_bikes": 15,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -192,7 +192,7 @@
         "capacity": 213,
         "initial_bikes": 59,
         "raw_initial_bikes": 59,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -202,7 +202,7 @@
         "capacity": 175,
         "initial_bikes": 45,
         "raw_initial_bikes": 45,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -212,7 +212,7 @@
         "capacity": 92,
         "initial_bikes": 17,
         "raw_initial_bikes": 17,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -222,7 +222,7 @@
         "capacity": 100,
         "initial_bikes": 26,
         "raw_initial_bikes": 26,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -232,7 +232,7 @@
         "capacity": 219,
         "initial_bikes": 28,
         "raw_initial_bikes": 28,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -242,7 +242,7 @@
         "capacity": 165,
         "initial_bikes": 25,
         "raw_initial_bikes": 25,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       },
       {
@@ -252,7 +252,7 @@
         "capacity": 572,
         "initial_bikes": 176,
         "raw_initial_bikes": 176,
-        "initial_bikes_path": "L:\\UserData\\rotal\\master_thesis\\research_support\\empirical_analysis\\output\\data\\docked\\donkey_denHaag\\docked_20260320.csv",
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
         "initial_bikes_timestamp": "2026-03-20 23:01:00"
       }
     ],
@@ -355,306 +355,306 @@
     "demand_params": [
       [
         [
-          9.461917192259417,
-          10.16086924781031
+          5.735765640653158,
+          5.459949922428081
         ],
         [
-          19.67754520390259,
-          19.067471334010943
+          11.55141216177112,
+          11.816006334948536
         ]
       ],
       [
         [
-          9.427294675838661,
-          9.090551330814023
+          9.184010818159912,
+          9.210140970355404
         ],
         [
-          18.36241171815649,
-          18.797106554305458
+          20.29491617150076,
+          19.928585911934075
         ]
       ],
       [
         [
-          12.353824168026733,
-          12.595111174122147
+          13.405827844944255,
+          13.346898497187595
         ],
         [
-          25.5571243637265,
-          25.13185999238575
+          25.896808936738775,
+          26.0704846476738
         ]
       ],
       [
         [
-          13.936714714924276,
-          14.214315825736014
+          14.26613828127169,
+          14.857424344105405
         ],
         [
-          29.995794894421046,
-          29.73883481680907
+          29.6526077264238,
+          29.15641050127997
         ]
       ],
       [
         [
-          15.07129769123478,
-          14.131123896213758
+          17.65930585725485,
+          17.31755774061977
         ],
         [
-          32.02887261683904,
-          33.104608069807654
+          38.22600380061121,
+          38.8683933714825
         ]
       ]
     ],
     "zone_demand_params": [
       [
         [
-          5.992547555097631,
-          6.435217190279864
+          3.6326515724136663,
+          3.4579682842044512
         ],
         [
-          12.462445295804974,
-          12.07606517820693
+          7.315894369121708,
+          7.48347067880074
         ]
       ],
       [
         [
-          18.135341285163886,
-          19.47499939163643
+          10.993550811251888,
+          10.464904017987157
         ],
         [
-          37.71529497414663,
-          36.545986723520976
+          22.14020664339465,
+          22.64734547531803
         ]
       ],
       [
         [
-          1.8923834384518836,
-          2.0321738495620627
+          1.1471531281306317,
+          1.0919899844856165
         ],
         [
-          3.935509040780518,
-          3.8134942668021883
+          2.3102824323542244,
+          2.3632012669897073
         ]
       ],
       [
         [
-          11.827396490324272,
-          12.701086559762889
+          7.169707050816448,
+          6.824937403035102
         ],
         [
-          24.596931504878235,
-          23.834339167513676
+          14.439265202213901,
+          14.77000791868567
         ]
       ],
       [
         [
-          4.69558738643305,
-          4.527860816114264
+          4.5744115186237115,
+          4.58742653695863
         ],
         [
-          9.146028825135415,
-          9.362543494481645
+          10.108578935996546,
+          9.926115588319655
         ]
       ],
       [
         [
-          2.9618320437500776,
-          2.8560352840105354
+          2.885398034824187,
+          2.893607507927751
         ],
         [
-          5.769033566623878,
-          5.905604358057653
+          6.376180559628591,
+          6.261088294170859
         ]
       ],
       [
         [
-          13.9422825474089,
-          13.444263654000816
+          13.582483432221174,
+          13.621128025123317
         ],
         [
-          27.15667020386362,
-          27.799552222076272
+          30.01470360995898,
+          29.4729278237799
         ]
       ],
       [
         [
-          16.109476725762615,
-          15.534045569130473
+          15.693750286970579,
+          15.738401811411917
         ],
         [
-          31.377914277003043,
-          32.120726142606266
+          34.680201580418924,
+          34.054211941465894
         ]
       ],
       [
         [
-          15.00319850767584,
-          15.296231401825448
+          16.28081261169134,
+          16.20924540381337
         ],
         [
-          31.038049829682304,
-          30.521584183523895
+          31.45058241955745,
+          31.661504246813482
         ]
       ],
       [
         [
-          21.433140725251203,
-          21.851759145464932
+          23.258303730987627,
+          23.156064862590526
         ],
         [
-          44.34007118526044,
-          43.60226311931985
+          44.92940345651065,
+          45.2307203525907
         ]
       ],
       [
         [
-          3.334044112816853,
-          3.399162533738989
+          3.6179583581536305,
+          3.6020545341807484
         ],
         [
-          6.897344406596068,
-          6.78257426300531
+          6.989018315457212,
+          7.035889832625219
         ]
       ],
       [
         [
-          9.64491332636304,
-          9.833291615459219
+          10.466236678944432,
+          10.420229188165736
         ],
         [
-          19.953032033367197,
-          19.621018403693935
+          20.218231555429792,
+          20.353824158665812
         ]
       ],
       [
         [
-          8.218453437575238,
-          8.382154270238644
+          8.412713871016342,
+          8.761394107003543
         ],
         [
-          17.688461642891276,
-          17.53693278717693
+          17.48608484044885,
+          17.193478306261014
         ]
       ],
       [
         [
-          21.090729906066578,
-          21.510829633263025
+          21.58925366899375,
+          22.484059575804274
         ],
         [
-          45.393281083564354,
-          45.00441787552634
+          44.87392856645307,
+          44.12302264136863
         ]
       ],
       [
         [
-          17.328064476815264,
-          17.673216834840517
+          17.737649728046506,
+          18.472818900308674
         ],
         [
-          37.29494924705992,
-          36.97546069585497
+          36.86825116962106,
+          36.251309681875625
         ]
       ],
       [
         [
-          9.109611039240026,
-          9.291062564601871
+          9.324935857030164,
+          9.711424793305133
         ],
         [
-          19.606487604168642,
-          19.438527908678047
+          19.382166329172218,
+          19.05783137561462
         ]
       ],
       [
         [
-          5.708824883043477,
-          5.352698445535515
+          6.689131006535928,
+          6.559680962355973
         ],
         [
-          12.132148718499636,
-          12.539624268866534
+          14.479546894170912,
+          14.722876277076702
         ]
       ],
       [
         [
-          12.502326493865214,
-          11.722409595722777
+          14.649196904313683,
+          14.365701307559583
         ],
         [
-          26.569405693514206,
-          27.46177714881771
+          31.7102076982343,
+          32.24309904679798
         ]
       ],
       [
         [
-          9.419561057021737,
-          8.8319524351336
+          11.03706616078428,
+          10.823473587887356
         ],
         [
-          20.0180453855244,
-          20.69038004362978
+          23.891252375382006,
+          24.29274585717656
         ]
       ],
       [
         [
-          32.65447833100869,
-          30.61743510846314
+          38.26182935738551,
+          37.52137510467616
         ],
         [
-          69.39589066981792,
-          71.72665081791658
+          82.8230082346576,
+          84.21485230487873
         ]
       ]
     ],
     "raw_category_demand_params": [
       [
         [
-          3784.766876903767,
-          4064.3476991241246
+          2294.306256261263,
+          2183.9799689712327
         ],
         [
-          7871.018081561036,
-          7626.988533604376
+          4620.564864708448,
+          4726.402533979414
         ]
       ],
       [
         [
-          3770.917870335464,
-          3636.220532325609
+          3673.604327263965,
+          3684.0563881421613
         ],
         [
-          7344.964687262595,
-          7518.842621722183
+          8117.966468600303,
+          7971.4343647736305
         ]
       ],
       [
         [
-          4941.529667210693,
-          5038.0444696488585
+          5362.331137977702,
+          5338.759398875038
         ],
         [
-          10222.849745490601,
-          10052.7439969543
+          10358.72357469551,
+          10428.19385906952
         ]
       ],
       [
         [
-          5574.68588596971,
-          5685.726330294406
+          5706.455312508676,
+          5942.969737642162
         ],
         [
-          11998.317957768419,
-          11895.533926723629
+          11861.04309056952,
+          11662.564200511988
         ]
       ],
       [
         [
-          6028.519076493912,
-          5652.449558485503
+          7063.72234290194,
+          6927.023096247907
         ],
         [
-          12811.549046735616,
-          13241.84322792306
+          15290.401520244483,
+          15547.357348592997
         ]
       ]
     ]
@@ -668,31 +668,31 @@
   ],
   "failure_thresholds": {
     "0": [
-      0.6096521548686187,
-      1.1440482800406566
+      0.32759699534568487,
+      0.7089603800969122
     ],
     "1": [
-      0.5454330798488414,
-      1.1278263932583275
+      0.5526084582213242,
+      1.1957151547160445
     ],
     "2": [
-      0.7557066704473288,
-      1.507911599543145
+      0.8008139098312557,
+      1.564229078860428
     ],
     "3": [
-      0.8528589495441607,
-      1.7843300890085443
+      0.8914454606463244,
+      1.7493846300767981
     ],
     "4": [
-      0.8478674337728255,
-      1.9862764841884593
+      1.039053464437186,
+      2.33210360228895
     ]
   },
   "cmdp_train_until": {
-    "0": 100,
-    "1": 100,
-    "2": 100,
-    "3": 100,
-    "4": 100
+    "0": 400,
+    "1": 400,
+    "2": 400,
+    "3": 400,
+    "4": 400
   }
 }
