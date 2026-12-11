@@ -141,12 +141,17 @@ def load_zone_inventory_units() -> list[dict[str, Any]]:
     )
 
 
-def build_den_haag_scenario(demand_scale: float = 1.0) -> dict[str, Any]:
+def build_den_haag_scenario(
+    demand_scale: float = 1.0, per_zone: bool = False
+) -> dict[str, Any]:
     """Build the 5-category Den Haag CMDP scenario.
 
     Each generated node represents one service zone with aggregate
     station capacity. ODiN demand remains category-period demand and is
     split over service zones in proportion to zone capacity.
+
+    With per_zone, every zone is its own category, so each zone gets its own
+    Q-table, dual variables and failure thresholds.
     """
     if demand_scale <= 0:
         raise ValueError("demand_scale must be positive")
@@ -236,13 +241,30 @@ def build_den_haag_scenario(demand_scale: float = 1.0) -> dict[str, Any]:
     )
     scenario["demand_scale"] = demand_scale
     scenario["boundaries"] = np.asarray(scenario["boundaries"])
+    scenario["node_groups"] = [zone["service_category"] for zone in zone_records]
+    if per_zone:
+        num_zones = len(zone_records)
+        zone_cats = scenario["node_groups"]
+        scenario["node_groups"] = list(range(num_zones))
+        scenario["active_cats"] = list(range(num_zones))
+        scenario["node_list"] = [1] * num_zones
+        scenario["boundaries"] = np.arange(num_zones + 1)
+        scenario["demand_params"] = zone_demand_params
+        scenario["station_params"] = {
+            node: scenario["station_params"][cat] for node, cat in enumerate(zone_cats)
+        }
+        scenario["reference_station_counts_by_category"] = {
+            node: scenario["reference_station_counts_by_category"][cat]
+            for node, cat in enumerate(zone_cats)
+        }
     return scenario
 
 
 def build_den_haag_network(scenario: dict[str, Any]):
-    graph = generate_network(scenario["node_list"])
+    # One node per zone; every node attribute is set below
+    graph = generate_network([len(scenario["zone_records"])])
     for node, zone in enumerate(scenario["zone_records"]):
-        graph.nodes[node]["station"] = zone["service_category"]
+        graph.nodes[node]["station"] = scenario["node_groups"][node]
         graph.nodes[node]["service_zone"] = zone["service_zone"]
         graph.nodes[node]["capacity"] = zone["capacity"]
         graph.nodes[node]["initial_bikes"] = zone["initial_bikes"]

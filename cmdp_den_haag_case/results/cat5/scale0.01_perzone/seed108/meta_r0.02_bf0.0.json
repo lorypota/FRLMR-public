@@ -1,0 +1,1014 @@
+{
+  "args": {
+    "r_max": 0.02,
+    "seed": 108,
+    "output_dir": "cmdp_den_haag_case",
+    "demand_scale": 0.01,
+    "constrained_cats": null,
+    "eta": 0.1,
+    "n_dual": 100,
+    "num_repeats": 1600,
+    "run_group": null,
+    "cpu_cores": "0-19",
+    "failure_cost_coef": 0.0,
+    "per_zone": true
+  },
+  "tokens": {
+    "r": "r0.02",
+    "bf": "bf0.0"
+  },
+  "scenario": {
+    "categories": 5,
+    "node_list": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "reference_node_list": [
+      60,
+      40,
+      30,
+      20,
+      10
+    ],
+    "active_cats": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "boundaries": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "demand_year_group": "pooled_2018_2023",
+    "demand_rates_path": "research_support/odin_demand_estimation/output/category_period_demand_rates.csv",
+    "station_assignments_path": "research_support/service_zone_calculation/output/service_zone_assignments_z20_cat5.csv",
+    "model_unit": "service_zone",
+    "demand_allocation": "category_period_capacity_proportional_service_zones",
+    "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+    "initial_bikes_timestamp": "2026-03-20 23:01:00",
+    "zone_records": [
+      {
+        "service_zone": 0,
+        "service_category": 0,
+        "station_count": 6,
+        "capacity": 38,
+        "initial_bikes": 7,
+        "raw_initial_bikes": 7,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 5,
+        "service_category": 0,
+        "station_count": 24,
+        "capacity": 115,
+        "initial_bikes": 15,
+        "raw_initial_bikes": 15,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 10,
+        "service_category": 0,
+        "station_count": 4,
+        "capacity": 12,
+        "initial_bikes": 1,
+        "raw_initial_bikes": 1,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 17,
+        "service_category": 0,
+        "station_count": 18,
+        "capacity": 75,
+        "initial_bikes": 20,
+        "raw_initial_bikes": 20,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 7,
+        "service_category": 1,
+        "station_count": 11,
+        "capacity": 65,
+        "initial_bikes": 12,
+        "raw_initial_bikes": 12,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 15,
+        "service_category": 1,
+        "station_count": 7,
+        "capacity": 41,
+        "initial_bikes": 32,
+        "raw_initial_bikes": 32,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 16,
+        "service_category": 1,
+        "station_count": 24,
+        "capacity": 193,
+        "initial_bikes": 72,
+        "raw_initial_bikes": 72,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 18,
+        "service_category": 1,
+        "station_count": 30,
+        "capacity": 223,
+        "initial_bikes": 66,
+        "raw_initial_bikes": 66,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 6,
+        "service_category": 2,
+        "station_count": 32,
+        "capacity": 126,
+        "initial_bikes": 31,
+        "raw_initial_bikes": 31,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 8,
+        "service_category": 2,
+        "station_count": 18,
+        "capacity": 180,
+        "initial_bikes": 41,
+        "raw_initial_bikes": 41,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 9,
+        "service_category": 2,
+        "station_count": 7,
+        "capacity": 28,
+        "initial_bikes": 10,
+        "raw_initial_bikes": 10,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 14,
+        "service_category": 2,
+        "station_count": 21,
+        "capacity": 81,
+        "initial_bikes": 11,
+        "raw_initial_bikes": 11,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 2,
+        "service_category": 3,
+        "station_count": 17,
+        "capacity": 83,
+        "initial_bikes": 15,
+        "raw_initial_bikes": 15,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 11,
+        "service_category": 3,
+        "station_count": 35,
+        "capacity": 213,
+        "initial_bikes": 59,
+        "raw_initial_bikes": 59,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 13,
+        "service_category": 3,
+        "station_count": 46,
+        "capacity": 175,
+        "initial_bikes": 45,
+        "raw_initial_bikes": 45,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 19,
+        "service_category": 3,
+        "station_count": 21,
+        "capacity": 92,
+        "initial_bikes": 17,
+        "raw_initial_bikes": 17,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 1,
+        "service_category": 4,
+        "station_count": 28,
+        "capacity": 100,
+        "initial_bikes": 26,
+        "raw_initial_bikes": 26,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 3,
+        "service_category": 4,
+        "station_count": 50,
+        "capacity": 219,
+        "initial_bikes": 28,
+        "raw_initial_bikes": 28,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 4,
+        "service_category": 4,
+        "station_count": 36,
+        "capacity": 165,
+        "initial_bikes": 25,
+        "raw_initial_bikes": 25,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      },
+      {
+        "service_zone": 12,
+        "service_category": 4,
+        "station_count": 61,
+        "capacity": 572,
+        "initial_bikes": 176,
+        "raw_initial_bikes": 176,
+        "initial_bikes_path": "cmdp_den_haag_case/zone_initial_bikes.csv",
+        "initial_bikes_timestamp": "2026-03-20 23:01:00"
+      }
+    ],
+    "zone_capacities": [
+      38,
+      115,
+      12,
+      75,
+      65,
+      41,
+      193,
+      223,
+      126,
+      180,
+      28,
+      81,
+      83,
+      213,
+      175,
+      92,
+      100,
+      219,
+      165,
+      572
+    ],
+    "zone_initial_bikes": [
+      7,
+      15,
+      1,
+      20,
+      12,
+      32,
+      72,
+      66,
+      31,
+      41,
+      10,
+      11,
+      15,
+      59,
+      45,
+      17,
+      26,
+      28,
+      25,
+      176
+    ],
+    "zone_raw_initial_bikes": [
+      7,
+      15,
+      1,
+      20,
+      12,
+      32,
+      72,
+      66,
+      31,
+      41,
+      10,
+      11,
+      15,
+      59,
+      45,
+      17,
+      26,
+      28,
+      25,
+      176
+    ],
+    "station_counts_by_category": {
+      "0": 52,
+      "1": 72,
+      "2": 78,
+      "3": 119,
+      "4": 175
+    },
+    "station_capacity_sums_by_category": {
+      "0": 240.0,
+      "1": 522.0,
+      "2": 415.0,
+      "3": 563.0,
+      "4": 1056.0
+    },
+    "reference_station_counts_by_category": {
+      "0": 60,
+      "1": 60,
+      "2": 60,
+      "3": 60,
+      "4": 40,
+      "5": 40,
+      "6": 40,
+      "7": 40,
+      "8": 30,
+      "9": 30,
+      "10": 30,
+      "11": 30,
+      "12": 20,
+      "13": 20,
+      "14": 20,
+      "15": 20,
+      "16": 10,
+      "17": 10,
+      "18": 10,
+      "19": 10
+    },
+    "epsilon_decay_by_category": {
+      "0": 4.9500000000000004e-05,
+      "1": 4.9500000000000004e-05,
+      "2": 4.9500000000000004e-05,
+      "3": 4.9500000000000004e-05,
+      "4": 3.3e-05,
+      "5": 3.3e-05,
+      "6": 3.3e-05,
+      "7": 3.3e-05,
+      "8": 2.4750000000000002e-05,
+      "9": 2.4750000000000002e-05,
+      "10": 2.4750000000000002e-05,
+      "11": 2.4750000000000002e-05,
+      "12": 1.65e-05,
+      "13": 1.65e-05,
+      "14": 1.65e-05,
+      "15": 1.65e-05,
+      "16": 8.25e-06,
+      "17": 8.25e-06,
+      "18": 8.25e-06,
+      "19": 8.25e-06
+    },
+    "demand_scale": 0.01,
+    "demand_generation": "separate_poisson_arrival_departure_events",
+    "demand_params": [
+      [
+        [
+          3.6326515724136663,
+          3.4579682842044512
+        ],
+        [
+          7.315894369121708,
+          7.48347067880074
+        ]
+      ],
+      [
+        [
+          10.993550811251888,
+          10.464904017987157
+        ],
+        [
+          22.14020664339465,
+          22.64734547531803
+        ]
+      ],
+      [
+        [
+          1.1471531281306317,
+          1.0919899844856165
+        ],
+        [
+          2.3102824323542244,
+          2.3632012669897073
+        ]
+      ],
+      [
+        [
+          7.169707050816448,
+          6.824937403035102
+        ],
+        [
+          14.439265202213901,
+          14.77000791868567
+        ]
+      ],
+      [
+        [
+          4.5744115186237115,
+          4.58742653695863
+        ],
+        [
+          10.108578935996546,
+          9.926115588319655
+        ]
+      ],
+      [
+        [
+          2.885398034824187,
+          2.893607507927751
+        ],
+        [
+          6.376180559628591,
+          6.261088294170859
+        ]
+      ],
+      [
+        [
+          13.582483432221174,
+          13.621128025123317
+        ],
+        [
+          30.01470360995898,
+          29.4729278237799
+        ]
+      ],
+      [
+        [
+          15.693750286970579,
+          15.738401811411917
+        ],
+        [
+          34.680201580418924,
+          34.054211941465894
+        ]
+      ],
+      [
+        [
+          16.28081261169134,
+          16.20924540381337
+        ],
+        [
+          31.45058241955745,
+          31.661504246813482
+        ]
+      ],
+      [
+        [
+          23.258303730987627,
+          23.156064862590526
+        ],
+        [
+          44.92940345651065,
+          45.2307203525907
+        ]
+      ],
+      [
+        [
+          3.6179583581536305,
+          3.6020545341807484
+        ],
+        [
+          6.989018315457212,
+          7.035889832625219
+        ]
+      ],
+      [
+        [
+          10.466236678944432,
+          10.420229188165736
+        ],
+        [
+          20.218231555429792,
+          20.353824158665812
+        ]
+      ],
+      [
+        [
+          8.412713871016342,
+          8.761394107003543
+        ],
+        [
+          17.48608484044885,
+          17.193478306261014
+        ]
+      ],
+      [
+        [
+          21.58925366899375,
+          22.484059575804274
+        ],
+        [
+          44.87392856645307,
+          44.12302264136863
+        ]
+      ],
+      [
+        [
+          17.737649728046506,
+          18.472818900308674
+        ],
+        [
+          36.86825116962106,
+          36.251309681875625
+        ]
+      ],
+      [
+        [
+          9.324935857030164,
+          9.711424793305133
+        ],
+        [
+          19.382166329172218,
+          19.05783137561462
+        ]
+      ],
+      [
+        [
+          6.689131006535928,
+          6.559680962355973
+        ],
+        [
+          14.479546894170912,
+          14.722876277076702
+        ]
+      ],
+      [
+        [
+          14.649196904313683,
+          14.365701307559583
+        ],
+        [
+          31.7102076982343,
+          32.24309904679798
+        ]
+      ],
+      [
+        [
+          11.03706616078428,
+          10.823473587887356
+        ],
+        [
+          23.891252375382006,
+          24.29274585717656
+        ]
+      ],
+      [
+        [
+          38.26182935738551,
+          37.52137510467616
+        ],
+        [
+          82.8230082346576,
+          84.21485230487873
+        ]
+      ]
+    ],
+    "zone_demand_params": [
+      [
+        [
+          3.6326515724136663,
+          3.4579682842044512
+        ],
+        [
+          7.315894369121708,
+          7.48347067880074
+        ]
+      ],
+      [
+        [
+          10.993550811251888,
+          10.464904017987157
+        ],
+        [
+          22.14020664339465,
+          22.64734547531803
+        ]
+      ],
+      [
+        [
+          1.1471531281306317,
+          1.0919899844856165
+        ],
+        [
+          2.3102824323542244,
+          2.3632012669897073
+        ]
+      ],
+      [
+        [
+          7.169707050816448,
+          6.824937403035102
+        ],
+        [
+          14.439265202213901,
+          14.77000791868567
+        ]
+      ],
+      [
+        [
+          4.5744115186237115,
+          4.58742653695863
+        ],
+        [
+          10.108578935996546,
+          9.926115588319655
+        ]
+      ],
+      [
+        [
+          2.885398034824187,
+          2.893607507927751
+        ],
+        [
+          6.376180559628591,
+          6.261088294170859
+        ]
+      ],
+      [
+        [
+          13.582483432221174,
+          13.621128025123317
+        ],
+        [
+          30.01470360995898,
+          29.4729278237799
+        ]
+      ],
+      [
+        [
+          15.693750286970579,
+          15.738401811411917
+        ],
+        [
+          34.680201580418924,
+          34.054211941465894
+        ]
+      ],
+      [
+        [
+          16.28081261169134,
+          16.20924540381337
+        ],
+        [
+          31.45058241955745,
+          31.661504246813482
+        ]
+      ],
+      [
+        [
+          23.258303730987627,
+          23.156064862590526
+        ],
+        [
+          44.92940345651065,
+          45.2307203525907
+        ]
+      ],
+      [
+        [
+          3.6179583581536305,
+          3.6020545341807484
+        ],
+        [
+          6.989018315457212,
+          7.035889832625219
+        ]
+      ],
+      [
+        [
+          10.466236678944432,
+          10.420229188165736
+        ],
+        [
+          20.218231555429792,
+          20.353824158665812
+        ]
+      ],
+      [
+        [
+          8.412713871016342,
+          8.761394107003543
+        ],
+        [
+          17.48608484044885,
+          17.193478306261014
+        ]
+      ],
+      [
+        [
+          21.58925366899375,
+          22.484059575804274
+        ],
+        [
+          44.87392856645307,
+          44.12302264136863
+        ]
+      ],
+      [
+        [
+          17.737649728046506,
+          18.472818900308674
+        ],
+        [
+          36.86825116962106,
+          36.251309681875625
+        ]
+      ],
+      [
+        [
+          9.324935857030164,
+          9.711424793305133
+        ],
+        [
+          19.382166329172218,
+          19.05783137561462
+        ]
+      ],
+      [
+        [
+          6.689131006535928,
+          6.559680962355973
+        ],
+        [
+          14.479546894170912,
+          14.722876277076702
+        ]
+      ],
+      [
+        [
+          14.649196904313683,
+          14.365701307559583
+        ],
+        [
+          31.7102076982343,
+          32.24309904679798
+        ]
+      ],
+      [
+        [
+          11.03706616078428,
+          10.823473587887356
+        ],
+        [
+          23.891252375382006,
+          24.29274585717656
+        ]
+      ],
+      [
+        [
+          38.26182935738551,
+          37.52137510467616
+        ],
+        [
+          82.8230082346576,
+          84.21485230487873
+        ]
+      ]
+    ],
+    "raw_category_demand_params": [
+      [
+        [
+          2294.306256261263,
+          2183.9799689712327
+        ],
+        [
+          4620.564864708448,
+          4726.402533979414
+        ]
+      ],
+      [
+        [
+          3673.604327263965,
+          3684.0563881421613
+        ],
+        [
+          8117.966468600303,
+          7971.4343647736305
+        ]
+      ],
+      [
+        [
+          5362.331137977702,
+          5338.759398875038
+        ],
+        [
+          10358.72357469551,
+          10428.19385906952
+        ]
+      ],
+      [
+        [
+          5706.455312508676,
+          5942.969737642162
+        ],
+        [
+          11861.04309056952,
+          11662.564200511988
+        ]
+      ],
+      [
+        [
+          7063.72234290194,
+          6927.023096247907
+        ],
+        [
+          15290.401520244483,
+          15547.357348592997
+        ]
+      ]
+    ]
+  },
+  "constrained_cats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "failure_thresholds": {
+    "0": [
+      0.8299123882090683,
+      1.7960329629121774
+    ],
+    "1": [
+      2.5115769643169177,
+      5.435362914076327
+    ],
+    "2": [
+      0.2620775962765479,
+      0.5671683040775297
+    ],
+    "3": [
+      1.6379849767284245,
+      3.5448019004845603
+    ],
+    "4": [
+      1.1009823688700713,
+      2.382267741196717
+    ],
+    "5": [
+      0.6944658019026602,
+      1.5026611906010061
+    ],
+    "6": [
+      3.269070726029596,
+      7.073502677707176
+    ],
+    "7": [
+      3.7772164347388597,
+      8.173010865951815
+    ],
+    "8": [
+      3.8902188969152087,
+      7.598761019235235
+    ],
+    "9": [
+      5.557455567021726,
+      10.855372884621769
+    ],
+    "10": [
+      0.8644930882033796,
+      1.6886135598300525
+    ],
+    "11": [
+      2.5008550051597767,
+      4.884917798079795
+    ],
+    "12": [
+      2.1027345856808504,
+      4.126434793502643
+    ],
+    "13": [
+      5.396174298193025,
+      10.58952543392847
+    ],
+    "14": [
+      4.433476536074082,
+      8.700314323650149
+    ],
+    "15": [
+      2.330741950393232,
+      4.573879530147508
+    ],
+    "16": [
+      1.5743234309654335,
+      3.5334903064984085
+    ],
+    "17": [
+      3.4477683138143,
+      7.738343771231515
+    ],
+    "18": [
+      2.5976336610929653,
+      5.8302590057223735
+    ],
+    "19": [
+      9.005130025122279,
+      20.211564553170895
+    ]
+  },
+  "cmdp_train_until": {
+    "0": 1600,
+    "1": 1600,
+    "2": 1600,
+    "3": 1600,
+    "4": 1600,
+    "5": 1600,
+    "6": 1600,
+    "7": 1600,
+    "8": 1600,
+    "9": 1600,
+    "10": 1600,
+    "11": 1600,
+    "12": 1600,
+    "13": 1600,
+    "14": 1600,
+    "15": 1600,
+    "16": 1600,
+    "17": 1600,
+    "18": 1600,
+    "19": 1600
+  }
+}

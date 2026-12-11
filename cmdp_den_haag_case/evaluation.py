@@ -187,11 +187,14 @@ def evaluate_demand_scale(
     constrained_cats_arg,
     failure_cost_coef,
     satisfaction_tol,
+    per_zone,
 ):
     bf_token = f"bf{fmt_token(failure_cost_coef)}"
     cat_dirname = "cat5"
     demand_dirname = f"scale{fmt_token(demand_scale)}"
-    scenario = build_den_haag_scenario(demand_scale=demand_scale)
+    if per_zone:
+        demand_dirname += "_perzone"
+    scenario = build_den_haag_scenario(demand_scale=demand_scale, per_zone=per_zone)
     node_list = scenario["node_list"]
     active_cats = scenario["active_cats"]
     demand_params = scenario["demand_params"]
@@ -217,6 +220,9 @@ def evaluate_demand_scale(
     constraint_satisfaction = [[] for _ in range(num_r_max)]
     max_failure_rates_per_period = np.zeros((num_r_max, num_seeds, 2))
     failure_rates_per_cat_period = np.zeros((num_r_max, num_seeds, num_active_cats, 2))
+    # Failure rate (%) of every zone, per period
+    failure_rates_per_zone_period = np.zeros((num_r_max, num_seeds, num_stations, 2))
+    zone_departure_rates = np.asarray(zone_demand_params)[:, :, 1]
 
     for r_idx, r_max in enumerate(r_max_values):
         print(f"\nEvaluating r_max = {r_max}, demand_scale = {demand_scale}")
@@ -275,6 +281,7 @@ def evaluate_demand_scale(
             period_cat_failures = {}
             for cat in active_cats:
                 period_cat_failures[cat] = {0: [], 1: []}
+            zone_failures = np.zeros((num_stations, 2))
 
             for day in range(NUM_EVAL_DAYS):
                 cat_fails = {cat: 0 for cat in active_cats}
@@ -295,6 +302,8 @@ def evaluate_demand_scale(
                         eval_env.step(actions)
                     )
                     period = eval_env.current_period
+                    if day > 0:
+                        zone_failures[:, period] += failures
 
                     for idx, cat in enumerate(active_cats):
                         cat_fails[cat] += np.sum(
@@ -329,6 +338,10 @@ def evaluate_demand_scale(
                     initial_bikes[r_idx].append(
                         sum(graph.nodes[i]["bikes"] for i in range(num_stations))
                     )
+
+            failure_rates_per_zone_period[r_idx, seed_idx] = (
+                zone_failures / (NUM_EVAL_DAYS - 1) / (12 * zone_departure_rates) * 100
+            )
 
             cat_requests = {cat: 0 for cat in active_cats}
             global_requests = 0
@@ -431,6 +444,13 @@ def evaluate_demand_scale(
         costs_bikes,
         initial_bikes,
     )
+    np.save(
+        os.path.join(
+            results_dir,
+            f"failure_rates_per_zone_period_{num_seeds}seeds_{bf_token}.npy",
+        ),
+        failure_rates_per_zone_period,
+    )
     return summarize_scale_results(
         demand_scale,
         r_max_values,
@@ -486,6 +506,7 @@ def main():
         default=0.05,
         help="Tolerance above the bound within which a constraint counts as satisfied",
     )
+    parser.add_argument("--per-zone", action="store_true", help="As in training")
     args = parser.parse_args()
 
     seeds = list(range(args.seeds[0], args.seeds[1]))
@@ -500,11 +521,14 @@ def main():
                 args.constrained_cats,
                 args.failure_cost_coef,
                 args.satisfaction_tol,
+                args.per_zone,
             )
         )
 
     summary_path = save_demand_scale_summary(
-        os.path.join(SCRIPT_DIR, "results", "cat5", "eval"),
+        os.path.join(
+            SCRIPT_DIR, "results", "cat5", "eval_perzone" if args.per_zone else "eval"
+        ),
         f"bf{fmt_token(args.failure_cost_coef)}",
         summary_rows,
     )

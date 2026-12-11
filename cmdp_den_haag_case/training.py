@@ -75,6 +75,9 @@ def parse_args() -> argparse.Namespace:
         type=float,
         help="Coefficient for base failure penalty in CMDP reward",
     )
+    parser.add_argument(
+        "--per-zone", action="store_true", help="One Q-table and bound per zone"
+    )
     return parser.parse_args()
 
 
@@ -103,7 +106,7 @@ def main() -> None:
     # =============================================================================
 
     scenario = build_den_haag_scenario(
-        demand_scale=args.demand_scale,
+        demand_scale=args.demand_scale, per_zone=args.per_zone
     )
     demand_params = scenario["demand_params"]
     zone_demand_params = scenario["zone_demand_params"]
@@ -116,6 +119,8 @@ def main() -> None:
     bf_token = f"bf{fmt_token(args.failure_cost_coef)}"
     cat_dirname = "cat5"
     demand_dirname = f"scale{fmt_token(args.demand_scale)}"
+    if args.per_zone:
+        demand_dirname += "_perzone"
     seed_dirname = f"seed{args.seed}"
     q_tables_dir = os.path.join(
         output_dir, "q_tables", cat_dirname, demand_dirname, seed_dirname
