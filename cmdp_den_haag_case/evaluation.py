@@ -29,9 +29,12 @@ from cmdp_den_haag_case.config import (
     build_den_haag_scenario,
 )
 from cmdp_den_haag_case.zone_model import (
+    ODZoneCMDPEnv,
     ZoneCMDPEnv,
     ZoneRebalancingAgent,
+    generate_od_event_demand,
     generate_separate_event_demand,
+    limit_zone_additions,
 )
 from common.config import GAMMA, NUM_EVAL_DAYS, TIME_SLOTS
 
@@ -188,13 +191,21 @@ def evaluate_demand_scale(
     failure_cost_coef,
     satisfaction_tol,
     per_zone,
+    od_demand,
+    fleet_size,
 ):
     bf_token = f"bf{fmt_token(failure_cost_coef)}"
     cat_dirname = "cat5"
     demand_dirname = f"scale{fmt_token(demand_scale)}"
     if per_zone:
         demand_dirname += "_perzone"
-    scenario = build_den_haag_scenario(demand_scale=demand_scale, per_zone=per_zone)
+    if od_demand:
+        demand_dirname += "_od"
+    if fleet_size is not None:
+        demand_dirname += f"_fleet{fleet_size}"
+    scenario = build_den_haag_scenario(
+        demand_scale=demand_scale, per_zone=per_zone, od_demand=od_demand
+    )
     node_list = scenario["node_list"]
     active_cats = scenario["active_cats"]
     demand_params = scenario["demand_params"]
@@ -251,9 +262,18 @@ def evaluate_demand_scale(
             )
 
             graph = build_den_haag_network(scenario)
-            all_days_demand, transformed_demand = generate_separate_event_demand(
-                node_list, NUM_EVAL_DAYS, zone_demand_params, TIME_SLOTS
-            )
+            if od_demand:
+                all_days_demand, transformed_demand = generate_od_event_demand(
+                    NUM_EVAL_DAYS,
+                    scenario["od_rates"],
+                    scenario["outside_arrival_rates"],
+                    scenario["outside_departure_rates"],
+                    TIME_SLOTS,
+                )
+            else:
+                all_days_demand, transformed_demand = generate_separate_event_demand(
+                    node_list, NUM_EVAL_DAYS, zone_demand_params, TIME_SLOTS
+                )
 
             agents = {}
             for cat in active_cats:
@@ -271,7 +291,8 @@ def evaluate_demand_scale(
                 agent.set_epsilon(0.0)
                 agents[cat] = agent
 
-            eval_env = ZoneCMDPEnv(graph, transformed_demand, {}, GAMMA, station_params)
+            env_class = ODZoneCMDPEnv if od_demand else ZoneCMDPEnv
+            eval_env = env_class(graph, transformed_demand, {}, GAMMA, station_params)
             state = eval_env.reset()
 
             daily_cat_failures = {cat: [] for cat in active_cats}
@@ -297,6 +318,8 @@ def evaluate_demand_scale(
                         for station in range(num_stations):
                             cat = graph.nodes[station]["station"]
                             actions[station] = agents[cat].decide_action(state[station])
+                    if fleet_size is not None:
+                        limit_zone_additions(actions, graph, fleet_size)
 
                     next_state, _reward, _base_reward, failures, reb_costs = (
                         eval_env.step(actions)
@@ -507,6 +530,8 @@ def main():
         help="Tolerance above the bound within which a constraint counts as satisfied",
     )
     parser.add_argument("--per-zone", action="store_true", help="As in training")
+    parser.add_argument("--od-demand", action="store_true", help="As in training")
+    parser.add_argument("--fleet-size", default=None, type=int, help="As in training")
     args = parser.parse_args()
 
     seeds = list(range(args.seeds[0], args.seeds[1]))
@@ -522,13 +547,18 @@ def main():
                 args.failure_cost_coef,
                 args.satisfaction_tol,
                 args.per_zone,
+                args.od_demand,
+                args.fleet_size,
             )
         )
 
+    eval_dirname = "eval_perzone" if args.per_zone else "eval"
+    if args.od_demand:
+        eval_dirname += "_od"
+    if args.fleet_size is not None:
+        eval_dirname += f"_fleet{args.fleet_size}"
     summary_path = save_demand_scale_summary(
-        os.path.join(
-            SCRIPT_DIR, "results", "cat5", "eval_perzone" if args.per_zone else "eval"
-        ),
+        os.path.join(SCRIPT_DIR, "results", "cat5", eval_dirname),
         f"bf{fmt_token(args.failure_cost_coef)}",
         summary_rows,
     )

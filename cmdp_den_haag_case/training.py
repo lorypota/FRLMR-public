@@ -21,9 +21,12 @@ import wandb
 from cmdp.config import compute_failure_thresholds, fmt_token
 from cmdp_den_haag_case.config import build_den_haag_network, build_den_haag_scenario
 from cmdp_den_haag_case.zone_model import (
+    ODZoneCMDPEnv,
     ZoneCMDPEnv,
     ZoneRebalancingAgent,
+    generate_od_event_demand,
     generate_separate_event_demand,
+    limit_zone_additions,
 )
 from common.config import CPU_CORES, GAMMA, NUM_TRAIN_DAYS, TIME_SLOTS
 
@@ -78,6 +81,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--per-zone", action="store_true", help="One Q-table and bound per zone"
     )
+    parser.add_argument(
+        "--od-demand", action="store_true", help="Zone-to-zone trips from ODiN"
+    )
+    parser.add_argument(
+        "--fleet-size", default=None, type=int, help="Cap on vehicles on the street"
+    )
     return parser.parse_args()
 
 
@@ -106,7 +115,9 @@ def main() -> None:
     # =============================================================================
 
     scenario = build_den_haag_scenario(
-        demand_scale=args.demand_scale, per_zone=args.per_zone
+        demand_scale=args.demand_scale,
+        per_zone=args.per_zone,
+        od_demand=args.od_demand,
     )
     demand_params = scenario["demand_params"]
     zone_demand_params = scenario["zone_demand_params"]
@@ -121,6 +132,10 @@ def main() -> None:
     demand_dirname = f"scale{fmt_token(args.demand_scale)}"
     if args.per_zone:
         demand_dirname += "_perzone"
+    if args.od_demand:
+        demand_dirname += "_od"
+    if args.fleet_size is not None:
+        demand_dirname += f"_fleet{args.fleet_size}"
     seed_dirname = f"seed{args.seed}"
     q_tables_dir = os.path.join(
         output_dir, "q_tables", cat_dirname, demand_dirname, seed_dirname
@@ -195,11 +210,20 @@ def main() -> None:
     graph = build_den_haag_network(scenario)
     np.random.seed(args.seed)
     random.seed(args.seed)
-    _all_days_demand_vectors, transformed_demand_vectors = (
-        generate_separate_event_demand(
-            node_list, NUM_TRAIN_DAYS, zone_demand_params, TIME_SLOTS
+    if args.od_demand:
+        _all_days_demand_vectors, transformed_demand_vectors = generate_od_event_demand(
+            NUM_TRAIN_DAYS,
+            scenario["od_rates"],
+            scenario["outside_arrival_rates"],
+            scenario["outside_departure_rates"],
+            TIME_SLOTS,
         )
-    )
+    else:
+        _all_days_demand_vectors, transformed_demand_vectors = (
+            generate_separate_event_demand(
+                node_list, NUM_TRAIN_DAYS, zone_demand_params, TIME_SLOTS
+            )
+        )
 
     num_stations = int(np.sum(node_list))
     cmdp_train_until = {cat: args.num_repeats for cat in active_cats}
@@ -224,7 +248,8 @@ def main() -> None:
     daily_cat_nonzero_actions = []
     daily_cat_mean_abs_action = []
 
-    env = ZoneCMDPEnv(
+    env_class = ODZoneCMDPEnv if args.od_demand else ZoneCMDPEnv
+    env = env_class(
         graph,
         transformed_demand_vectors,
         lambdas,
@@ -259,6 +284,12 @@ def main() -> None:
                     for station in range(num_stations):
                         cat = graph.nodes[station]["station"]
                         actions[station] = agents[cat].decide_action(state[station])
+                # With a fleet cap an addition can be rejected. The agent still
+                # learns for the action it asked for, so it sees that asking
+                # for vehicles the fleet does not have gains nothing.
+                requested_actions = actions.copy()
+                if args.fleet_size is not None:
+                    limit_zone_additions(actions, graph, args.fleet_size)
 
                 nonzero_actions_day += int(np.count_nonzero(actions))
                 abs_actions_sum_day += float(np.sum(np.abs(actions)))
@@ -299,7 +330,7 @@ def main() -> None:
                         if repeat < cmdp_train_until[cat]:
                             agents[cat].update_q_table(
                                 state[station],
-                                actions[station],
+                                requested_actions[station],
                                 reward[station],
                                 next_state[station],
                             )
@@ -538,7 +569,11 @@ def main() -> None:
                         for cat, value in epsilon_decay_by_category.items()
                     },
                     "demand_scale": scenario["demand_scale"],
-                    "demand_generation": "separate_poisson_arrival_departure_events",
+                    "demand_generation": (
+                        "origin_destination_trips"
+                        if args.od_demand
+                        else "separate_poisson_arrival_departure_events"
+                    ),
                     "demand_params": demand_params,
                     "zone_demand_params": zone_demand_params,
                     "raw_category_demand_params": scenario[

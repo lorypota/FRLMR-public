@@ -41,6 +41,36 @@ def _read_csv_rows(path: Path, label: str) -> list[dict[str, str]]:
     return rows
 
 
+def _pooled_rows(filename: str) -> list[dict[str, str]]:
+    rows = _read_csv_rows(DEMAND_RATES_PATH.parent / filename, filename)
+    return [row for row in rows if row["year"] == YEAR_GROUP]
+
+
+def load_zone_period_demand_rates() -> dict[int, dict[str, tuple[float, float]]]:
+    """ODiN (arrivals, departures) per hour of every service zone and period."""
+    rates: dict[int, dict[str, tuple[float, float]]] = {}
+    for row in _pooled_rows("service_zone_period_demand_rates.csv"):
+        zone = int(float(row["service_zone"]))
+        rates.setdefault(zone, {})[row["period"]] = (
+            float(row["lambda_arrivals_per_hour"]),
+            float(row["lambda_departures_per_hour"]),
+        )
+    return rates
+
+
+def load_zone_od_rates(zone_ids: list[int]) -> np.ndarray:
+    """ODiN trips per hour as an array [period, origin node, destination node]."""
+    node_of = {zone: node for node, zone in enumerate(zone_ids)}
+    od = np.zeros((len(PERIODS), len(zone_ids), len(zone_ids)))
+    for row in _pooled_rows("service_zone_od_demand_rates.csv"):
+        origin = node_of[int(float(row["origin_service_zone"]))]
+        destination = node_of[int(float(row["destination_service_zone"]))]
+        od[PERIODS.index(row["period"]), origin, destination] = float(
+            row["lambda_trips_per_hour"]
+        )
+    return od
+
+
 def load_category_period_demand_rates() -> dict[int, dict[str, dict[str, Any]]]:
     rows = _read_csv_rows(DEMAND_RATES_PATH, "Demand-rate")
     rates: dict[int, dict[str, dict[str, Any]]] = {cat: {} for cat in range(5)}
@@ -142,7 +172,7 @@ def load_zone_inventory_units() -> list[dict[str, Any]]:
 
 
 def build_den_haag_scenario(
-    demand_scale: float = 1.0, per_zone: bool = False
+    demand_scale: float = 1.0, per_zone: bool = False, od_demand: bool = False
 ) -> dict[str, Any]:
     """Build the 5-category Den Haag CMDP scenario.
 
@@ -152,6 +182,9 @@ def build_den_haag_scenario(
 
     With per_zone, every zone is its own category, so each zone gets its own
     Q-table, dual variables and failure thresholds.
+
+    With od_demand, every zone uses its own ODiN rates and the trips between
+    zones, instead of the capacity split.
     """
     if demand_scale <= 0:
         raise ValueError("demand_scale must be positive")
@@ -202,6 +235,37 @@ def build_den_haag_scenario(
                 zone_params.append((lambda_a, lambda_d))
             zone_demand_params.append(zone_params)
 
+    if od_demand:
+        zone_rates = load_zone_period_demand_rates()
+        zone_demand_params = [
+            [
+                (
+                    zone_rates[zone["service_zone"]][period][0] * demand_scale,
+                    zone_rates[zone["service_zone"]][period][1] * demand_scale,
+                )
+                for period in PERIODS
+            ]
+            for zone in zone_records
+        ]
+        # Category rate per zone = mean of its zones, so that the failure
+        # thresholds match the demand that is simulated
+        rates = np.asarray(zone_demand_params)  # [zone, period, (arrivals, departures)]
+        demand_params = [
+            [
+                tuple(rates[start:end, period].mean(axis=0))
+                for period in range(len(PERIODS))
+            ]
+            for start, end in zip(
+                scenario["boundaries"][:-1], scenario["boundaries"][1:], strict=True
+            )
+        ]
+        # Trips between zones, plus trips that start or end outside the city
+        od = load_zone_od_rates([z["service_zone"] for z in zone_records])
+        od *= demand_scale
+        scenario["od_rates"] = od
+        scenario["outside_arrival_rates"] = rates[:, :, 0].T - od.sum(axis=1)
+        scenario["outside_departure_rates"] = rates[:, :, 1].T - od.sum(axis=2)
+
     scenario["demand_params"] = demand_params
     scenario["raw_category_demand_params"] = raw_category_demand_params
     scenario["zone_demand_params"] = zone_demand_params
@@ -211,7 +275,9 @@ def build_den_haag_scenario(
     scenario["station_assignments_path"] = str(STATION_ASSIGNMENTS_PATH)
     scenario["model_unit"] = "service_zone"
     scenario["demand_allocation"] = (
-        "category_period_capacity_proportional_service_zones"
+        "zone_period_rates"
+        if od_demand
+        else "category_period_capacity_proportional_service_zones"
     )
     scenario["zone_records"] = zone_records
     scenario["zone_capacities"] = [zone["capacity"] for zone in zone_records]
